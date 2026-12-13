@@ -2260,7 +2260,7 @@ async function gcShow(){
  if(!window.isSecureContext||!window.crypto||!crypto.subtle||typeof DctVaultCrypto==='undefined'){panel.innerHTML='<p class="gc-error">Secure encryption is unavailable in this browser. Open DCT Cinema over HTTPS in an updated browser.</p>';return}
  var owner=uid,epoch=++gcVaultEpoch;panel.innerHTML='<p class="note">Checking your vault…</p>';
  try{var client=await sbInit();if(!gcVaultActive(owner,epoch))return;
- var accepted=await client.from('gift_vault_acceptance').select('notice_version').eq('user_id',owner).eq('notice_version',DCT_VAULT_NOTICE_VERSION).maybeSingle();if(accepted.error)throw Error('Could not check vault notice');if(!gcVaultActive(owner,epoch))return;if(!accepted.data){gcVaultKey=null;gcVaultOwner=null;gcCards=[];gcRevealed={};gcVaultNoticeGate(panel,client,owner,epoch);return}
+ var accepted=await client.from('gift_vault_acceptance').select('notice_version').eq('user_id',owner).eq('notice_version',DCT_VAULT_NOTICE_VERSION).maybeSingle();if(accepted.error)throw Error('Could not check vault notice');if(!gcVaultActive(owner,epoch))return;if(!accepted.data){gcVaultKey=null;gcVaultOwner=null;gcCards=[];gcRevealed={};dctVaultNoticeGate(panel,client,owner,epoch);return}
  if(gcVaultKey&&gcVaultOwner===owner){await gcVaultLoad(panel,client,owner,epoch,gcVaultKey);return}
  var r=await client.from('gift_vault_config').select('config').eq('user_id',owner).maybeSingle();if(r.error)throw Error('Could not check vault');if(!gcVaultActive(owner,epoch))return;
  gcVaultGate(panel,client,owner,epoch,r.data?r.data.config:null);
